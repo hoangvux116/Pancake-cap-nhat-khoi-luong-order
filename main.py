@@ -1,0 +1,227 @@
+import sys
+import time
+from rich.console import Console
+from rich.prompt import Prompt, Confirm
+from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, TimeElapsedColumn
+from rich.table import Table
+from rich import print as rprint
+from dotenv import load_dotenv
+
+# Import API client
+from poscake_api import PoscakeClient
+
+# Load environment variables
+load_dotenv()
+
+console = Console()
+
+def get_user_input():
+    """
+    Get multi-line input from user for order IDs.
+    """
+    console.clear()
+    console.rule("[bold blue]Poscake Cập nhật Khối lượng Order[/bold blue]")
+    console.print("\n[green]Nhập danh sách mã đơn hàng (mỗi mã 1 dòng hoặc cách nhau bằng dấu cách).[/green]")
+
+    lines = []
+    while True:
+        try:
+            line = input()
+        except EOFError:
+            break
+        if not line:
+            break
+        lines.append(line)
+
+    # Process input: Handle both newlines and spaces
+    orders = []
+    for line in lines:
+        parts = line.split()
+        for part in parts:
+            clean_part = part.strip()
+            if clean_part:
+                # Handle slash format: 29/01/54/123930 -> 123930
+                if "/" in clean_part:
+                    clean_part = clean_part.split("/")[-1]
+                orders.append(clean_part)
+    
+    return list(set(orders))  # Remove duplicates
+
+def confirm_orders(orders):
+    """
+    Show order summary and ask for confirmation.
+    """
+    count = len(orders)
+    if count == 0:
+        console.print("\n[bold red]Không tìm thấy đơn hàng nào![/bold red]")
+        return False
+
+    console.print(f"\n[bold cyan]Có tổng cộng:[/bold cyan] [bold green]{count}[/bold green] đơn hàng.")
+    
+    # Show first few orders as example
+    preview = ", ".join(orders[:5])
+    if count > 5:
+        preview += ", ..."
+    console.print(f"[dim]Mã đơn hàng lần lượt là: {preview}[/dim]")
+
+    # Ask for target weight
+    while True:
+        target_weight = Prompt.ask("\nBạn muốn thay đổi khối lượng bao nhiêu?")
+        if not target_weight.strip():
+            console.print("[red]Vui lòng nhập khối lượng (không được để trống)![/red]")
+            continue
+        
+        try:
+            # Validate number
+            val = int(target_weight)
+            # Format: 50000 -> 50.000 for display (common in VN)
+            formatted_gram = f"{val:,}".replace(",", ".")
+            val_kg = val / 1000
+            
+            console.print(f"[yellow]Khối lượng mục tiêu bạn muốn thay đổi là:[/yellow] [bold cyan]{formatted_gram} gram[/bold cyan] (quy đổi ra [bold cyan]{val_kg} kg[/bold cyan])")
+            break
+        except ValueError:
+             console.print("[red]Vui lòng nhập định dạng số nguyên hợp lệ![/red]")
+
+    if Confirm.ask("\nBạn có chắc chắn muốn xử lý danh sách này không?"):
+        return True, target_weight
+    return False, None
+
+def main():
+    api = PoscakeClient()
+    
+    while True:
+        orders = get_user_input()
+        
+        confirmed, target_weight = confirm_orders(orders)
+        
+        if not confirmed:
+            if Confirm.ask("Bạn có muốn nhập lại không?"):
+                continue
+            else:
+                console.print("[bold red]Đã hủy bỏ.[/bold red]")
+                sys.exit()
+
+        # Process Logic
+        console.print(f"\n[bold magenta]Bắt đầu xử lý (Mục tiêu: {target_weight})...[/bold magenta]")
+        
+        results = {"success": [], "failed": []}
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            BarColumn(),
+            TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
+            TimeElapsedColumn(),
+            console=console
+        ) as progress:
+            task = progress.add_task("[cyan]Processing...", total=len(orders))
+            
+            for order_id in orders:
+                progress.update(task, description=f"[cyan]Xử lý: {order_id}")
+                
+                # Step 1: Scan
+                scan_res = api.scan_order(order_id)
+                if not scan_res.get("success"):
+                    results["failed"].append({"id": order_id, "step": "Scan", "error": scan_res.get("message")})
+                    progress.advance(task)
+                    continue
+                
+                # Show scanned info log
+                items = scan_res.get("items", [])
+                total_weight = sum(i.get('weight', 0) for i in items)
+                item_desc = ", ".join([f"{i['name']} ({i['weight']}g)" for i in items])
+                progress.console.log(f"[green]{order_id} ({total_weight}g):[/green] {item_desc}")
+
+                # Step 2: Update
+                # scan_res['data'] is the full response json.
+                # structure: { "data": { "items": [...] }, "success": true }
+                resp_json = scan_res.get("data", {})
+                
+                # Check if items are in resp_json['data']['items']
+                raw_items = []
+                if "data" in resp_json and "items" in resp_json["data"]:
+                    raw_items = resp_json["data"]["items"]
+                elif "items" in resp_json:
+                    # Fallback if structure is flat
+                    raw_items = resp_json["items"]
+
+                if raw_items:
+                    # Calculate new items payload with target weight
+                    # Logic: Distribute target_weight across all items so sum matches target
+                    new_items_payload = []
+                    try:
+                        w_target = int(target_weight)
+                    except ValueError:
+                        w_target = 0 
+                    
+                    num_items = len(raw_items)
+                    if num_items > 0:
+                        # Logic: Try to keep weights as multiples of 100 (neat numbers)
+                        # Step 1: Give everyone floor(avg / 100) * 100
+                        floor_100 = (w_target // num_items) // 100 * 100
+                        
+                        # Calculate what's left to distribute
+                        current_sum = floor_100 * num_items
+                        needed = w_target - current_sum
+                        
+                        # Step 2: Distribute remaining in 100g chunks
+                        chunks_100 = needed // 100
+                        remainder_grams = needed % 100
+                    else:
+                        floor_100 = 0
+                        chunks_100 = 0
+                        remainder_grams = 0
+
+                    for idx, item in enumerate(raw_items):
+                        # Start with floor value
+                        item_weight = floor_100
+                        
+                        # Add 100g chunk if available
+                        if idx < chunks_100:
+                            item_weight += 100
+                            
+                        # Add exact remainder grams to the very first item (or last) 
+                        # to ensure sum is exact if target isn't multiple of 100
+                        if idx == 0:
+                            item_weight += remainder_grams
+
+                        if "variation_info" in item:
+                            item["variation_info"]["weight"] = item_weight
+                        
+                        new_items_payload.append(item)
+
+                    update_res = api.update_order(order_id, new_items_payload)
+                    
+                    if not update_res.get("success"):
+                        results["failed"].append({"id": order_id, "step": "Update", "error": update_res.get("message")})
+                    else:
+                        results["success"].append(order_id)
+                else:
+                    results["failed"].append({"id": order_id, "step": "Update", "error": "No items data to update"})
+                
+                progress.advance(task)
+
+        # Final Report
+        console.rule("[bold blue]Hoàn thành[/bold blue]")
+        console.print(f"\n[bold green]Thành công: {len(results['success'])}[/bold green]")
+        console.print(f"[bold red]Thất bại: {len(results['failed'])}[/bold red]")
+
+        if results["failed"]:
+            console.print("\n[bold red]Danh sách lỗi:[/bold red]")
+            table = Table(show_header=True, header_style="bold magenta")
+            table.add_column("Order ID")
+            table.add_column("Bước")
+            table.add_column("Lỗi")
+            
+            for item in results["failed"]:
+                table.add_row(item["id"], item["step"], str(item["error"]))
+            
+            console.print(table)
+        
+        if not Confirm.ask("\nBạn có muốn tiếp tục xử lý danh sách khác không?"):
+            console.print("[bold blue]Tạm biệt![/bold blue]")
+            break
+
+if __name__ == "__main__":
+    main()

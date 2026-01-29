@@ -1,0 +1,370 @@
+{
+    "data": {
+        "updated_at": "2026-01-29T08:03:53.740118",
+        "partner_fee": 0,
+        "additional_info": {
+            "service_partner": null
+        },
+        "bill_email": null,
+        "activated_combo_products": [],
+        "partner": null,
+        "order_currency": "VND",
+        "exchange_value": 0,
+        "return_fee": false,
+        "bill_phone_number": "0983583933",
+        "customer_referral_code": null,
+        "total_discount": 0,
+        "status": 1,
+        "status_name": "submitted",
+        "order_sources": -1,
+        "p_utm_id": null,
+        "p_utm_campaign": null,
+        "assigning_seller": {
+            "avatar_url": null,
+            "email": "honganh1992na@gmail.com",
+            "fb_id": "126357153713079",
+            "id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+            "name": "Nguyễn Thị Hồng Anh",
+            "phone_number": "84869114366"
+        },
+        "items": [
+            {
+                "added_to_cart_quantity": 1,
+                "components": null,
+                "composite_item_id": null,
+                "discount_each_product": 0,
+                "exchange_count": 0,
+                "id": 12154030693,
+                "is_bonus_product": false,
+                "is_composite": null,
+                "is_discount_percent": false,
+                "is_wholesale": false,
+                "measure_group_id": null,
+                "note": null,
+                "note_product": "Bát sứ Bát Tràng, chuẩn nguồn gốc xuất xứ đúng như quảng cáo. Doanh nghiệp uy tín 10 năm trên thị trường sành sứ \r\nSố lượng: 20 bát ăn cơm\r\nChất liệu: gốm sứ bát tràng\r\nXuất sứ: Bát tràng - Gia lâm - Hà Nội\r\nGiá + ưu đãi: theo số lượng thống kê\r\nGHI CHÚ: Đặt h",
+                "one_time_product": false,
+                "product_id": "714d665f-6260-4085-9503-7b0edd1c5c08",
+                "quantity": 1,
+                "return_quantity": 0,
+                "returned_count": 0,
+                "returning_quantity": 0,
+                "same_price_discount": 0,
+                "total_discount": 0,
+                "variation_id": "c575ba02-4909-4ec3-a3f9-7d46e82d3360",
+                "variation_info": {
+                    "avg_price": 0.0,
+                    "barcode": "373-27",
+                    "brand_id": null,
+                    "category_ids": [],
+                    "detail": "SL: 30 bát + miễn ship",
+                    "display_id": "bsx30",
+                    "exact_price": 0,
+                    "fields": [
+                        {
+                            "id": "dd61fff8-4099-4de7-b599-964e34b1bad1",
+                            "keyValue": "30 BAT + MIEN SHIP",
+                            "name": "SL",
+                            "value": "30 bát + miễn ship"
+                        }
+                    ],
+                    "images": [],
+                    "is_upsale_product": false,
+                    "last_imported_price": 0,
+                    "measure_info": null,
+                    "name": "Bát Sứ Bát Tràng",
+                    "product_display_id": "BSH",
+                    "retail_price": 289000,
+                    "retail_price_original": null,
+                    "tax_rate": 0.0,
+                    "weight": 3000
+                }
+            }
+        ],
+        "returned_reason": null,
+        "time_assign_seller": "2026-01-29T08:03:51",
+        "assigning_seller_id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+        "creator": {
+            "avatar_url": null,
+            "email": "honganh1992na@gmail.com",
+            "fb_id": "126357153713079",
+            "id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+            "name": "Nguyễn Thị Hồng Anh",
+            "phone_number": "84869114366"
+        },
+        "botcake_info": null,
+        "sub_status": null,
+        "marketplace_id": null,
+        "is_free_shipping": false,
+        "customer": {
+            "updated_at": "2026-01-29T08:03:29",
+            "notes": [
+                {
+                    "created_at": 1769673307025,
+                    "created_by": {
+                        "application": 1,
+                        "fb_id": "126357153713079",
+                        "fb_name": "Nguyễn Thị Hồng Anh",
+                        "session_id": "44bb48ac-4367-4c56-bfff-a9742ed7f2b9",
+                        "token_for_business": "AbxkoQyl4gDqgzwc",
+                        "uid": "6e8fd802-6e19-405f-a7f1-2ecc4589b034"
+                    },
+                    "edit_history": [
+                        {
+                            "created_at": 1769673307025,
+                            "created_by": {
+                                "application": 1,
+                                "fb_id": "126357153713079",
+                                "fb_name": "Nguyễn Thị Hồng Anh",
+                                "session_id": "44bb48ac-4367-4c56-bfff-a9742ed7f2b9",
+                                "token_for_business": "AbxkoQyl4gDqgzwc",
+                                "uid": "6e8fd802-6e19-405f-a7f1-2ecc4589b034"
+                            },
+                            "images": [],
+                            "message": "nhắc máy ko nói gì"
+                        }
+                    ],
+                    "id": "949318f1-2c8e-446a-99b2-226e8d254f76",
+                    "images": [],
+                    "links": [],
+                    "message": "đ gọi",
+                    "order_id": "360300964813541",
+                    "removed_at": null,
+                    "updated_at": 1769673839483
+                }
+            ],
+            "order_sources": [
+                "-1"
+            ],
+            "returned_order_count": 0,
+            "name": "Pham Bổng",
+            "referral_code": "6VShOYm2",
+            "emails": [],
+            "is_block": false,
+            "username": null,
+            "shop_customer_addresses": [
+                {
+                    "address": "NHÀ SỐ 18 NGÕ 343/25/3 AN DƯƠNG VƯƠNG",
+                    "commune_id": "1010315",
+                    "country_code": 84,
+                    "district_id": "10103",
+                    "full_address": "NHÀ SỐ 18 NGÕ 343/25/3 AN DƯƠNG VƯƠNG, Phường Phú Thượng, Quận Tây Hồ, Hà Nội",
+                    "full_name": "Pham Bổng",
+                    "id": "642b963e-f1f4-439e-b39f-4d517e38de48",
+                    "phone_number": "0983583933",
+                    "post_code": null,
+                    "province_id": "101"
+                }
+            ],
+            "customer_id": "6e3dd074-8e0b-492f-8bfb-6a22425ed9bd",
+            "conversation_tags": null,
+            "inserted_at": "2026-01-29T07:42:27",
+            "succeed_order_count": 0,
+            "order_count": 2,
+            "id": "2d688d33-12fb-4d66-b7c5-12b6e5617469",
+            "conversation_link": "https://pancake.vn/113366481674478?customer_id=6e3dd074-8e0b-492f-8bfb-6a22425ed9bd",
+            "fb_id": "113366481674478_33646592044986312",
+            "used_reward_point": 0,
+            "shop_id": 2770644,
+            "active_levera_pay": false,
+            "current_debts": 0,
+            "phone_numbers": [
+                "0983583933"
+            ],
+            "is_discount_by_level": true,
+            "tags": [],
+            "assigned_user_id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+            "reward_point": 0,
+            "total_amount_referred": null,
+            "list_voucher": [],
+            "user_block_id": null,
+            "purchased_amount": 0,
+            "last_order_at": null,
+            "creator_id": null,
+            "level": null,
+            "currency": null,
+            "gender": "male",
+            "count_referrals": 0,
+            "date_of_birth": "2004-03-02",
+            "is_adjust_debts": null
+        },
+        "status_history": [
+            {
+                "avatar_url": null,
+                "editor": {
+                    "avatar_url": null,
+                    "email": "honganh1992na@gmail.com",
+                    "fb_id": "126357153713079",
+                    "id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+                    "name": "Nguyễn Thị Hồng Anh",
+                    "phone_number": "84869114366"
+                },
+                "editor_fb": "126357153713079",
+                "editor_id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+                "name": "Nguyễn Thị Hồng Anh",
+                "old_status": null,
+                "status": 0,
+                "updated_at": "2026-01-29T08:03:51"
+            },
+            {
+                "avatar_url": null,
+                "editor": {
+                    "avatar_url": null,
+                    "email": "honganh1992na@gmail.com",
+                    "fb_id": "126357153713079",
+                    "id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+                    "name": "Nguyễn Thị Hồng Anh",
+                    "phone_number": "84869114366"
+                },
+                "editor_fb": "126357153713079",
+                "editor_id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+                "name": "Nguyễn Thị Hồng Anh",
+                "old_status": 0,
+                "status": 1,
+                "updated_at": "2026-01-29T08:03:53"
+            }
+        ],
+        "payment_purchase_histories": [],
+        "post_id": "113366481674478_301506956224065",
+        "inserted_at": "2026-01-29T08:03:51.102346",
+        "last_editor": {
+            "avatar_url": null,
+            "email": "honganh1992na@gmail.com",
+            "fb_id": "126357153713079",
+            "id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+            "name": "Nguyễn Thị Hồng Anh",
+            "phone_number": "84869114366"
+        },
+        "id": "29/01/327/684340",
+        "ads_source": "Facebook",
+        "order_sources_name": "Facebook",
+        "shop_id": 2770644,
+        "total_price": 289000,
+        "is_exchange_order": false,
+        "link": null,
+        "transfer_money": 0,
+        "money_to_collect": 289000,
+        "warehouse_id": "4b8ecd5b-b1ee-4aaf-ac12-dd9469ff3436",
+        "received_at_shop": false,
+        "tax": 0,
+        "p_utm_content": null,
+        "exchange_payment": 0,
+        "p_utm_term": null,
+        "shipping_address": {
+            "address": "NHÀ SỐ 18 NGÕ 343/25/3 AN DƯƠNG VƯƠNG",
+            "commnue_name": "Phường Phú Thượng",
+            "commune_code_sicepat": null,
+            "commune_id": "1010315",
+            "commune_name": "Phường Phú Thượng",
+            "country_code": "84",
+            "district_id": "10103",
+            "district_name": "Quận Tây Hồ",
+            "full_address": "NHÀ SỐ 18 NGÕ 343/25/3 AN DƯƠNG VƯƠNG, Phường Phú Thượng, Quận Tây Hồ, Hà Nội",
+            "full_name": "Pham Bổng",
+            "marketplace_address": null,
+            "new_commune_id": null,
+            "new_full_address": "NHÀ SỐ 18 NGÕ 343/25/3 AN DƯƠNG VƯƠNG, Hà Nội",
+            "new_province_id": "84_VN101",
+            "phone_number": "0983583933",
+            "post_code": "",
+            "province_id": "101",
+            "province_name": "Hà Nội",
+            "render_type": "old"
+        },
+        "account": "113366481674478",
+        "fee_marketplace": 0,
+        "tags": [],
+        "system_id": 684340,
+        "p_utm_source": null,
+        "prepaid_by_point": {
+            "money": 0,
+            "point": 0
+        },
+        "customer_pay_fee": false,
+        "warehouse_info": {
+            "address": "phủ mẫu quảng minh",
+            "affiliate_id": null,
+            "commune_id": "1014317",
+            "custom_id": "RJ1",
+            "district_id": "10143",
+            "ffm_id": null,
+            "full_address": "phủ mẫu quảng minh, Xã Mỹ Hưng, Huyện Thanh Oai, Hà Nội",
+            "has_snappy_service": false,
+            "name": "gia dụng kim huyền",
+            "phone_number": "0397688496",
+            "postcode": null,
+            "province_id": "101",
+            "settings": {
+                "new_id_address": {
+                    "new_commune_id": "84_VN10163"
+                }
+            }
+        },
+        "total_price_after_sub_discount": 289000,
+        "advanced_platform_fee": {},
+        "prepaid": 0,
+        "customer_needs": [],
+        "pke_mkter": null,
+        "conversation_id": "113366481674478_33646592044986312",
+        "bank_payments": {},
+        "surcharge": 0,
+        "page": {
+            "id": "113366481674478",
+            "name": "Tổng kho gia dụng Kim Huyền",
+            "username": "tkgiadungkimhuyen"
+        },
+        "time_assign_care": null,
+        "items_length": 1,
+        "assigning_care": null,
+        "note_image": null,
+        "histories": [
+            {
+                "amount_owed_to_customer": {
+                    "new": 0,
+                    "old": null
+                },
+                "bank_payments": {
+                    "new": {},
+                    "old": null
+                },
+                "editor_id": "6e8fd802-6e19-405f-a7f1-2ecc4589b034",
+                "status": {
+                    "new": 1,
+                    "old": 0
+                },
+                "surcharges": {
+                    "new": {},
+                    "old": null
+                },
+                "updated_at": "2026-01-29T08:03:53"
+            }
+        ],
+        "buyer_total_amount": null,
+        "page_id": "113366481674478",
+        "time_send_partner": null,
+        "returned_reason_name": null,
+        "estimate_delivery_date": null,
+        "is_livestream": false,
+        "note": "",
+        "assigning_care_id": null,
+        "shipping_fee": 0,
+        "order_link": "https://pos.pages.fm/shop/2770644/order?order_id=360300964813541",
+        "cash": 0,
+        "note_print": "h4+h5+h6 - kiện 2/2",
+        "tracking_link": "https://order.pke.gg/tracking?id=RyvKXPdNWkGlh2Wk8g70Jh%2Fo%2BYN%2B4D07kuhJSi%2BExHp0hZ5QgjMFwpCtgdQXxxFV4UuXGXw1Nx79AYXWej2DqwS6Xyo9Un8%3D",
+        "is_live_shopping": false,
+        "total_quantity": 1,
+        "bill_full_name": "Pham Bổng",
+        "charged_by_qrpay": 0,
+        "p_utm_medium": null,
+        "ad_id": "120244816782940583",
+        "account_name": "Tổng kho gia dụng Kim Huyền",
+        "charged_by_momo": 0,
+        "levera_point": 0,
+        "activated_promotion_advances": [],
+        "charged_by_card": 0,
+        "is_smc": false,
+        "marketer": null,
+        "cod": 289000
+    },
+    "success": true
+}
