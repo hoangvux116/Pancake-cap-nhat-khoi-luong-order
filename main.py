@@ -1,4 +1,5 @@
 import sys
+import os
 import time
 from rich.console import Console
 from rich.prompt import Prompt, Confirm
@@ -10,8 +11,43 @@ from dotenv import load_dotenv
 # Import API client
 from poscake_api import PoscakeClient
 
-# Load environment variables
-load_dotenv()
+# Load environment variables - SECURITY: Only load from external .env file
+if getattr(sys, 'frozen', False):
+    # Running as compiled executable - ONLY look for .env next to .exe
+    application_path = os.path.dirname(sys.executable)
+else:
+    # Running as script
+    application_path = os.path.dirname(os.path.abspath(__file__))
+
+# Support both .env and .env.txt for user convenience
+env_path = os.path.join(application_path, '.env')
+env_txt_path = os.path.join(application_path, '.env.txt')
+config_path = os.path.join(application_path, 'config.txt')
+
+# Check for config files in order of priority
+loaded_config = None
+for config_file in [env_path, env_txt_path, config_path]:
+    if os.path.exists(config_file):
+        load_dotenv(dotenv_path=config_file)
+        print(f"Loaded config from: {config_file}")
+        loaded_config = config_file
+        break
+
+if not loaded_config:
+    # SECURITY: Do NOT fallback to bundled .env or default behavior
+    print("=" * 60)
+    print("LỖI: Không tìm thấy file cấu hình!")
+    print(f"Vui lòng tạo 1 trong các file sau tại thư mục chứa tool:")
+    print(f"  - .env")
+    print(f"  - .env.txt")
+    print(f"  - config.txt")
+    print("")
+    print("Nội dung file cần có:")
+    print("  shop_id=YOUR_SHOP_ID")
+    print("  api_key=YOUR_API_KEY")
+    print("=" * 60)
+    input("\nNhấn Enter để thoát...")
+    sys.exit(1)
 
 console = Console()
 
@@ -19,9 +55,13 @@ def get_user_input():
     """
     Get multi-line input from user for order IDs.
     """
-    console.clear()
+    print("DEBUG: Entering get_user_input()")  # Debug
+    sys.stdout.flush()
+    
+    # console.clear() # Removed to prevent hiding errors/instructions
     console.rule("[bold blue]Poscake Cập nhật Khối lượng Order[/bold blue]")
     console.print("\n[green]Nhập danh sách mã đơn hàng (mỗi mã 1 dòng hoặc cách nhau bằng dấu cách).[/green]")
+    console.print("[dim]Nhập xong nhấn Enter 2 lần (dòng trống) để tiếp tục.[/dim]") # Clearer instruction
 
     lines = []
     while True:
@@ -54,7 +94,7 @@ def confirm_orders(orders):
     count = len(orders)
     if count == 0:
         console.print("\n[bold red]Không tìm thấy đơn hàng nào![/bold red]")
-        return False
+        return False, None
 
     console.print(f"\n[bold cyan]Có tổng cộng:[/bold cyan] [bold green]{count}[/bold green] đơn hàng.")
     
@@ -88,7 +128,17 @@ def confirm_orders(orders):
     return False, None
 
 def main():
+    print("Initializing application...")
+    sys.stdout.flush()  # Ensure output is displayed
+    
     api = PoscakeClient()
+    if not api.shop_id or not api.api_key:
+         console.print("[bold red]WARNING: shop_id or api_key missing in .env[/bold red]")
+    else:
+         console.print(f"[dim]Loaded shop_id: {api.shop_id}[/dim]")
+    
+    print("Starting main loop...")  # Debug
+    sys.stdout.flush()
     
     while True:
         orders = get_user_input()
@@ -99,8 +149,8 @@ def main():
             if Confirm.ask("Bạn có muốn nhập lại không?"):
                 continue
             else:
-                console.print("[bold red]Đã hủy bỏ.[/bold red]")
-                sys.exit()
+                console.print("[bold blue]Đã hủy bỏ.[/bold blue]")
+                sys.exit(0)
 
         # Process Logic
         console.print(f"\n[bold magenta]Bắt đầu xử lý (Mục tiêu: {target_weight})...[/bold magenta]")
@@ -224,4 +274,20 @@ def main():
             break
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BaseException as e:
+        if isinstance(e, SystemExit):
+             if e.code != 0:
+                  print(f"\nTerminated with exit code: {e.code}")
+             else:
+                  print("\nQuitting...")
+        else:
+            # Use print() instead of console.print() so errors are always visible
+            print(f"\n=== LỖI NGHIÊM TRỌNG ===")
+            print(f"Error: {e}")
+            print(f"Type: {type(e).__name__}")
+            import traceback
+            traceback.print_exc()
+    finally:
+        input("\nNhấn Enter để thoát...")

@@ -60,3 +60,8 @@ Tool không chia đều máy móc (ví dụ 3333g) mà cố gắng làm tròn s�
 - `main.py`: Logic chính của chương trình.
 - `poscake_api.py`: Module giao tiếp với Poscake API.
 - `.env`: File cấu hình bảo mật.
+
+## Tạo tool exe
+pyinstaller Pancake-thay-doi-can-nang-don-hang.spec --clean --noconfirm
+
+Lưu ý copy .env vào cùng thư mục file để chạy

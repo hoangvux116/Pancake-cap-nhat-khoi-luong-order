@@ -1,0 +1,2 @@
+shop_id=2770644
+api_key=1ff9fe2c06394661bf066988b1a30bd1
