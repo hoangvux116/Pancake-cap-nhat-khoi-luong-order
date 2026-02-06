@@ -198,48 +198,50 @@ def main():
 
                 if raw_items:
                     # Calculate new items payload with target weight
-                    # Logic: Distribute target_weight across all items so sum matches target
+                    # Goal: Σ(weight × quantity) = target_weight
+                    # Strategy: Give base weight to all, then adjust LAST item to match exact total
                     new_items_payload = []
                     try:
                         w_target = int(target_weight)
                     except ValueError:
-                        w_target = 0 
-                    
-                    num_items = len(raw_items)
-                    if num_items > 0:
-                        # Logic: Try to keep weights as multiples of 100 (neat numbers)
-                        # Step 1: Give everyone floor(avg / 100) * 100
-                        floor_100 = (w_target // num_items) // 100 * 100
-                        
-                        # Calculate what's left to distribute
-                        current_sum = floor_100 * num_items
-                        needed = w_target - current_sum
-                        
-                        # Step 2: Distribute remaining in 100g chunks
-                        chunks_100 = needed // 100
-                        remainder_grams = needed % 100
+                        w_target = 0
+
+                    # Calculate total quantity (sum of all item quantities)
+                    total_quantity = sum(item.get("quantity", 1) for item in raw_items)
+
+                    if total_quantity > 0:
+                        # Base weight per unit (no rounding for accuracy)
+                        weight_per_unit = w_target // total_quantity
+
+                        # Calculate how much we're short after base distribution
+                        current_total = weight_per_unit * total_quantity
+                        deficit = w_target - current_total
+
+                        # Distribute weights
+                        for idx, item in enumerate(raw_items):
+                            item_qty = item.get("quantity", 1)
+
+                            if idx == len(raw_items) - 1:
+                                # LAST item: adjust to make total exactly match target
+                                # Add the deficit to this item's weight
+                                additional_per_unit = deficit // item_qty
+                                item_weight = weight_per_unit + additional_per_unit
+
+                                # Handle remaining grams that don't divide evenly
+                                if deficit % item_qty != 0:
+                                    item_weight += 1  # Round up to ensure total >= target
+                            else:
+                                # Other items: use base weight
+                                item_weight = weight_per_unit
+
+                            if "variation_info" in item:
+                                item["variation_info"]["weight"] = item_weight
+
+                            new_items_payload.append(item)
                     else:
-                        floor_100 = 0
-                        chunks_100 = 0
-                        remainder_grams = 0
-
-                    for idx, item in enumerate(raw_items):
-                        # Start with floor value
-                        item_weight = floor_100
-                        
-                        # Add 100g chunk if available
-                        if idx < chunks_100:
-                            item_weight += 100
-                            
-                        # Add exact remainder grams to the very first item (or last) 
-                        # to ensure sum is exact if target isn't multiple of 100
-                        if idx == 0:
-                            item_weight += remainder_grams
-
-                        if "variation_info" in item:
-                            item["variation_info"]["weight"] = item_weight
-                        
-                        new_items_payload.append(item)
+                        # No items - shouldn't happen, but handle gracefully
+                        for item in raw_items:
+                            new_items_payload.append(item)
 
                     update_res = api.update_order(order_id, new_items_payload)
                     

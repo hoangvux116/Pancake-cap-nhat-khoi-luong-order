@@ -136,46 +136,46 @@
    'E:\\2. Cong viec\\5. '
    'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\rich\\py.typed',
    'DATA'),
-  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\METADATA',
+  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\REQUESTED',
    'E:\\2. Cong viec\\5. '
-   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\METADATA',
-   'DATA'),
-  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\WHEEL',
-   'E:\\2. Cong viec\\5. '
-   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\WHEEL',
+   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\REQUESTED',
    'DATA'),
   ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\top_level.txt',
    'E:\\2. Cong viec\\5. '
    'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\top_level.txt',
    'DATA'),
-  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\REQUESTED',
-   'E:\\2. Cong viec\\5. '
-   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\REQUESTED',
-   'DATA'),
-  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\licenses\\LICENSE',
-   'E:\\2. Cong viec\\5. '
-   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\licenses\\LICENSE',
-   'DATA'),
   ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\RECORD',
    'E:\\2. Cong viec\\5. '
    'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\RECORD',
    'DATA'),
+  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\WHEEL',
+   'E:\\2. Cong viec\\5. '
+   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\WHEEL',
+   'DATA'),
+  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\METADATA',
+   'E:\\2. Cong viec\\5. '
+   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\METADATA',
+   'DATA'),
   ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\INSTALLER',
    'E:\\2. Cong viec\\5. '
    'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\INSTALLER',
+   'DATA'),
+  ('setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\licenses\\LICENSE',
+   'E:\\2. Cong viec\\5. '
+   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata-8.7.1.dist-info\\licenses\\LICENSE',
    'DATA'),
   ('setuptools\\_vendor\\jaraco\\text\\Lorem ipsum.txt',
    'E:\\2. Cong viec\\5. '
    'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\text\\Lorem '
    'ipsum.txt',
    'DATA'),
-  ('certifi\\py.typed',
-   'E:\\2. Cong viec\\5. '
-   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\certifi\\py.typed',
-   'DATA'),
   ('certifi\\cacert.pem',
    'E:\\2. Cong viec\\5. '
    'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\certifi\\cacert.pem',
+   'DATA'),
+  ('certifi\\py.typed',
+   'E:\\2. Cong viec\\5. '
+   'Python\\Pancake-tool\\Pancake-cap-nhat-khoi-luong-order\\myenv\\Lib\\site-packages\\certifi\\py.typed',
    'DATA'),
   ('base_library.zip',
    'E:\\2. Cong viec\\5. '
